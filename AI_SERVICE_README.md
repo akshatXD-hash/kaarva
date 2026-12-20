@@ -4,7 +4,7 @@ This repository owns the Next.js fullstack application. AI/ML remains a
 separately deployed FastAPI service; it must not connect to Neon, import Prisma,
 or decide eligibility or approval.
 
-Live API documentation: <https://sih-26-ai-ml.onrender.com/docs>
+To open the live API documentation, append `/docs` to the `AI_SERVICE_URL` in [`.env.example`](./.env.example).
 
 ## Boundary and source of truth
 
@@ -117,7 +117,7 @@ authenticated document independently.
 ```env
 # Offline/default development
 AI_SERVICE_MODE="mock"
-AI_SERVICE_URL="https://sih-26-ai-ml.onrender.com"
+# Use the AI_SERVICE_URL from .env.example or the base URL of your FastAPI deployment.
 AI_SERVICE_TIMEOUT_MS="30000"
 
 # Live integration

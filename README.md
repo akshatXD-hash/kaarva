@@ -3,7 +3,7 @@
 > **Public Credit, Decoded.**  
 > *“AI assists. Rules decide.”*
 
-Kaarva is a production-grade public credit scheme discovery, matching, and application enablement platform built for the Smart India Hackathon (SIH 2026). It bridges the critical gap between grassroots citizens seeking microfinance, term credit, or educational loans and public lending institutions.
+Kaarva is a production-grade public credit scheme discovery, matching, and application enablement platform. It bridges the critical gap between grassroots citizens seeking microfinance, term credit, or educational loans and public lending institutions.
 
 The platform combines **deterministic, explainable rule matching**, **PostGIS geospatial bank directory intelligence**, **multilingual voice-to-intent extraction (Groq Whisper & Gemini 2.5 Flash)**, **omnichannel WhatsApp & Twilio conversational bot integration**, **multimodal certificate OCR verification**, **grounded policy advisory**, and an **audited administrative review state machine**.
 
@@ -110,7 +110,7 @@ The platform combines **deterministic, explainable rule matching**, **PostGIS ge
 
 ## 3. Deep Dive: AI/ML Microservice Integration
 
-The AI/ML capabilities are encapsulated in an asynchronous, stateless Python FastAPI microservice (`SIH-26-AI-ML`) and integrated cleanly into Next.js through a strongly-typed adapter boundary (`src/lib/ai-service/`).
+The AI/ML capabilities are encapsulated in an asynchronous, stateless Python FastAPI microservice and integrated cleanly into Next.js through a strongly-typed adapter boundary (`src/lib/ai-service/`).
 
 ### Architecture & Tech Stack
 * **Language & Runtime:** Python 3.11, Uvicorn, Asynchronous FastAPI.
@@ -223,7 +223,7 @@ AI_SERVICE_MODE="mock"
 
 # Live integration with deployed FastAPI microservice
 AI_SERVICE_MODE="remote"
-AI_SERVICE_URL="https://sih-26-ai-ml.onrender.com"
+# Use the AI_SERVICE_URL from .env.example or the base URL of your FastAPI deployment.
 AI_SERVICE_TIMEOUT_MS="30000"
 ```
 
@@ -412,7 +412,7 @@ SHADOW_DATABASE_URL="postgresql://user:pass@ep-shadow.region.neon.tech/neondb?ss
 # AI / ML Microservice Integration
 # ==========================================
 AI_SERVICE_MODE="remote"                     # "mock" for offline tests, "remote" for live FastAPI
-AI_SERVICE_URL="https://sih-26-ai-ml.onrender.com"
+# Use the AI_SERVICE_URL from .env.example or the base URL of your FastAPI deployment.
 AI_SERVICE_TIMEOUT_MS="30000"
 
 # ==========================================
@@ -431,7 +431,7 @@ TWILIO_PHONE_NUMBER="whatsapp:+17372508034"
 # Meta WhatsApp Cloud API (Graph API)
 WHATSAPP_API_TOKEN="EAA..."
 WHATSAPP_PHONE_NUMBER_ID="your-whatsapp-phone-id"
-WHATSAPP_VERIFY_TOKEN="kaarva_sih_2026_verify_token"
+WHATSAPP_VERIFY_TOKEN="your-whatsapp-verification-token"
 
 # ==========================================
 # Document Storage (Cloudinary Vault)
@@ -464,8 +464,8 @@ SEED_ADMIN_PASSWORD="StrongOfficerPassword123!"
 
 ### 2. Installation
 ```bash
-git clone https://github.com/akshatXD-hash/sih-2026-website.git
-cd sih-2026-website
+git clone https://github.com/akshatXD-hash/sipnakasapna.git
+cd sipnakasapna
 npm ci
 ```
 
@@ -559,10 +559,3 @@ npm run build
 - [`IMPLEMENTATION_PHASES.md`](./IMPLEMENTATION_PHASES.md): Technical implementation roadmap and review checkpoints.
 - [`docs/explainable-matching-and-action-plan.md`](./docs/explainable-matching-and-action-plan.md): Specification on rule explainability, fallback handling, and applicant competency tracking.
 - [`AGENTS.md`](./AGENTS.md): Repository-specific guidance and rules for coding agents.
-
----
-
-<div align="center">
-  <sub>Built with precision for the Smart India Hackathon (SIH 2026).</sub>
-</div>
-
